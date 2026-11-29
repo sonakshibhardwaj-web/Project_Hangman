@@ -25,7 +25,7 @@ void menu(void){
         instructions();
     }
     else if(n==3){
-        printf("See you next time ₍₍⚞(˶˃ ꒳ ˂˶)⚟⁾⁾");
+        printf("See you next time \\(> w <)/");
     }
     else{
         printf("Invalid Input\n");
@@ -40,7 +40,7 @@ void instructions(void){
     printf("- Right guess: The letter appears on the word\n");
     printf("- Wrong guess: You lose one chance\n");
     printf("-You have 6 chances\n");
-    printf("      Hope you enjoy it (๑>◡<๑) \n");
+    printf("      Hope you enjoy it (= > w < =) \n");
     menu();
 }
 
@@ -51,7 +51,7 @@ void instructions(void){
 void hangman(int wrong){
     switch(wrong){
         case 0:
-        printf("(๑>◡<๑)");
+        printf("(= > v < =)");
         break;
         case 1:
         printf("\nO \n");
@@ -70,7 +70,7 @@ void hangman(int wrong){
         break;
         case 6:
         printf("\n O\n/|\\\n/ \\\n");
-        printf("Better Luck Next Time (ಥ﹏ಥ)");
+        printf("Better Luck Next Time (T w T)");
         break;
     }
     printf("\n===================================\n");
@@ -96,7 +96,7 @@ void play(void){
     char display[20];
     int used[26]={0};
     int length;
-    printf("Enter a lucky number(=˃ᆺ˂=):");
+    printf("Enter a lucky number(=> w <=):");
     scanf("%d", &i);
     i=i%60;
     if(i<0){
@@ -115,34 +115,34 @@ void play(void){
             printf("%c ", display[x]);
         }
         printf("\n");
-        printf("GUESS(・ω・)?:");
+        printf("GUESS(* w *)?:");
         scanf(" %c", &guess);
         if(guess>='A'&& guess<='Z'){
             guess=guess+32;
         }    
         if(guess<'a'|| guess>'z'){
-            printf("Invalid input!!\nWe accept letters only\n(>﹏<)");
+            printf("Invalid input!!\nWe accept letters only\n(> ~ <)");
             continue;
         }
         if(used[guess-'a']==1){
-            printf("You have already tried %c \n Try another ┐(˘_˘)┌",guess);
+            printf("You have already tried %c \n Try another `\\_(O_O)_/`",guess);
             continue;
         }
         used[guess-'a']=1;
         if(check(secret,display,guess)!=0){
-            printf("CORRECT ◝(ᵔᵕᵔ)◜✧\n");
+            printf("CORRECT (^ w ^)b\n");
         }
         else{
-            printf("WRONG (╥ ᴗ ╥)");
+            printf("WRONG (T w T)");
             wrong++;
         }
         if(strcmp(secret,display)==0){
-            printf("\nYOU WON (ﾉ^ヮ^)ﾉ*:・ﾟ✧\nThe word is %s\n",secret);
+            printf("\nYOU WON (/^ w ^)/*,:;'*':''\nThe word is %s\n",secret);
         break;
         }
         if(wrong==6){
             hangman(wrong);
-            printf("YOU LOST (ﾒ﹏ﾒ)\nThe word is %s\n Better luck next time", secret);
+            printf("YOU LOST (x ~ x)\nThe word is %s\n Better luck next time", secret);
             break;
         }
     }
